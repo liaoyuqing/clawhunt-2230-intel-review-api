@@ -1,7 +1,7 @@
 # 情报核对接口（S5-INTEL-025）
 
 会员空间平台的情报核对服务：运营在条目详情里逐项核对 AI 抽取结果、改写摘要、维护标签、剔除误匹配，
-全部核对完成后提交。本仓库包含 FastAPI 服务、数据库领取锁、Alembic 迁移、40 个接口测试与验收证据。
+全部核对完成后提交。本仓库包含 FastAPI 服务、数据库领取锁、Alembic 迁移、44 个接口测试与验收证据。
 
 - 仓库地址：https://github.com/liaoyuqing/clawhunt-2230-intel-review-api
 - 技术栈：Python 3.11 / FastAPI 0.115 / SQLAlchemy 2.0 / Alembic 1.14 / PostgreSQL 16
@@ -34,6 +34,8 @@ python -m pip install -r requirements-dev.txt
 | `REASON_MIN_CHARS` | 否 | 5 | 剔除原因、驳回原因、复核备注的最小字数 |
 | `LINK_PROBE_MODE` | 否 | `rule` | 原文链接复检方式；`http` 时执行真实 HEAD 请求 |
 | `LINK_BROKEN_HOSTS` | 否 | 空 | `rule` 模式下的失效域名清单，逗号分隔 |
+| `GATEWAY_SHARED_SECRET` | 否 | 空 | 网关共享密钥；配置后所有请求必须带签名头，留空为联调 mock 模式 |
+| `GATEWAY_SIGNATURE_SKEW_SECONDS` | 否 | 300 | 签名时间戳允许的偏移窗口（秒） |
 
 ## 2. 初始化与启动
 
@@ -56,29 +58,46 @@ S2-IAM 在网关注入身份，本服务只读下列请求头，不信任请求�
 | `X-Org-Id` | 租户 UUID，所有查询按它过滤 |
 | `X-Role` | `member_manager` / `content_operator` 可核对，其他角色 403 |
 | `X-Display-Name` | 锁展示名 |
+| `X-Gateway-Signature` | 配置 `GATEWAY_SHARED_SECRET` 时必填，见下方签名算法 |
+| `X-Gateway-Timestamp` | 配置密钥时必填，签名覆盖的 Unix 秒级时间戳 |
 
 跨租户读取、修改统一返回 404，与“行不存在”不可区分，避免泄露条目是否存在；
 同租户但角色不足返回 403。
 
+### 身份信任边界
+
+`X-Agent-Id` / `X-Org-Id` / `X-Role` / `X-Display-Name` 只有两种可信来源：
+
+1. **网关签名（生产）**：配置 `GATEWAY_SHARED_SECRET` 后，网关必须为每次转发计算
+   `X-Gateway-Signature = hex(HMAC-SHA256(secret, agent_id|org_id|role|display_name|ts))`，
+   `ts` 取自 `X-Gateway-Timestamp`（Unix 秒）。服务端用 `hmac.compare_digest` 常量时间比较，
+   并校验 `|now - ts| <= GATEWAY_SIGNATURE_SKEW_SECONDS`（默认 300 秒）；缺失签名、签名不符、
+   时间戳超出窗口一律 401 `invalid_signature`。这样即使拿到有效令牌，也无法自行改写 `X-Org-Id`
+   跨租户读取（IDOR）。
+2. **仅网关网段可达（等价手段）**：不配置密钥时，服务必须部署在只有 S2-IAM 网关能访问的内网段 /
+   服务网格内，由网络边界保证头不被外部伪造。
+
+未配置 `GATEWAY_SHARED_SECRET` 且未做网段隔离的部署只能用于本地联调，禁止对公网开放。
+
 ## 4. 接口清单
 
-核心 7 个接口：
+核心 7 个接口（逐条对应需求清单）：
+
+| 需求条目 | 方法 | 路径 | 说明 |
+| --- | --- | --- | --- |
+| 查看核对详情 | GET | `/api/intel/items/{id}/review` | 条目全部字段 + 核对项（含对应原文句子）+ 标签 + 匹配 + 锁状态 |
+| 逐项核对 | PATCH | `/api/intel/check-items/{id}` | 单条核对项置 `ok` / `wrong` / `fixed`，`fixed` 必须带修正值 |
+| 修改摘要 | PUT | `/api/intel/items/{id}/summary` | 改写摘要（≤150 字），保存后重新生成核对项 |
+| 维护标签 | PATCH | `/api/intel/items/{id}/tags` | 增删标签（`source=human`），可同时确认 `needs_human` |
+| 剔除误匹配 | POST | `/api/intel/matches/{id}/remove` | 剔除误匹配，原因必填 |
+| 提交核对 | POST | `/api/intel/items/{id}/submit` | 提交核对，闸门未通过返回 409 与未完成清单 |
+| 驳回条目 | POST | `/api/intel/items/{id}/reject` | 驳回条目，原因必填 |
+
+支撑 2 个接口（需求里“同一条目同时只允许一位员工核对（领取锁，30 分钟超时）”由 `claim` 具体化；链接复检需要手动触发入口）：
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
-| GET | `/api/intel/items/{id}/review` | 条目全部字段 + 核对项（含对应原文句子）+ 标签 + 匹配 + 锁状态 |
-| PATCH | `/api/intel/check-items/{id}` | 单条核对项置 `ok` / `wrong` / `fixed`，`fixed` 必须带修正值 |
-| PUT | `/api/intel/items/{id}/summary` | 改写摘要（≤150 字），保存后重新生成核对项 |
-| PATCH | `/api/intel/items/{id}/tags` | 增删标签（`source=human`），可同时确认 `needs_human` |
-| POST | `/api/intel/matches/{id}/remove` | 剔除误匹配，原因必填 |
-| POST | `/api/intel/items/{id}/submit` | 提交核对，闸门未通过返回 409 与未完成清单 |
-| POST | `/api/intel/items/{id}/reject` | 驳回条目，原因必填 |
-
-支撑 2 个接口（锁与链接复检需要显式入口）：
-
-| 方法 | 路径 | 说明 |
-| --- | --- | --- |
-| POST | `/api/intel/items/{id}/claim` | 显式领取 / 续租，重复领取幂等顺延 |
+| POST | `/api/intel/items/{id}/claim` | 显式领取 / 续租，重复领取幂等顺延；也是需求“领取锁”的具体实现，不新增权限面 |
 | POST | `/api/intel/items/{id}/link-check` | 立即复检原文链接，写回 `link_check` 三元组 |
 
 ## 5. 核对项与提交闸门
@@ -119,6 +138,11 @@ S2-IAM 在网关注入身份，本服务只读下列请求头，不信任请求�
 
 过期租约不会被静默续用：停顿超过 30 分钟的会话必须先重新领取，避免覆盖别人更新的内容。
 
+锁的入口只有两处：需求内的 6 个写接口（PATCH check-items、PUT summary、PATCH tags、
+POST matches/{id}/remove、POST submit、POST reject）在没有有效锁时都会经 `lock.ensure_write_access`
+自动领取；`POST claim` 只是把它显式暴露出来（便于前端提示“谁在核对”），不绕开闸门、
+不新增可写对象、也不额外授予权限。
+
 ## 7. 错误码矩阵
 
 | 状态码 | code | 场景 |
@@ -140,7 +164,8 @@ python -m pytest
 python -m pytest -v
 ```
 
-最近一次 PostgreSQL 16.16 实测：`40 passed`（含并发抢占、跨租户 404、422 字段校验、409 闸门）。
+最近一次 PostgreSQL 16.16 实测：`44 passed`（含并发抢占、跨租户 404、422 字段校验、409 闸门、
+网关签名 4 例：合法签名 200、签名错 401、缺签名 401、时间戳过期 401）。
 原始输出在 `docs/checks/pytest.log`，逐条响应体在 `docs/checks/*.json`，
 锁时间线在 `docs/checks/lock-timeline.md`，权限矩阵在 `docs/checks/access-matrix.md`。
 
@@ -153,19 +178,20 @@ app/
   clock.py       naive UTC 时钟与 ISO 序列化
   errors.py      AppError 与统一 JSON 错误信封
   models.py      四张表（条目 / 核对项 / 标签 / 匹配）
-  security.py    身份头解析、角色校验、租户过滤加载
+  security.py    身份头解析、网关签名校验、角色校验、租户过滤加载
   serializers.py 响应装配
   routers/       /api/intel 路由
   services/      锁、摘要重生成、提交闸门、链接复检
 alembic/         迁移
-tests/           40 个接口测试与夹具
+tests/           44 个接口测试与夹具
 scripts/         验收证据采集
 docs/            OpenAPI、证据文件
 ```
 
 ## 10. 已知边界
 
-- 身份由 S2-IAM 网关注入请求头；本仓库不实现登录、令牌签发与角色管理，联调时用请求头模拟。
+- 身份由 S2-IAM 网关注入请求头；本仓库不实现登录、令牌签发与角色管理。生产环境必须配置
+  `GATEWAY_SHARED_SECRET`（网关签名）或把服务放在仅网关可达的内网段，两者都不做时只允许本地联调。
 - 原文链接复检默认 `rule` 模式（校验 scheme、文章路径、失效域名清单），生产切 `LINK_PROBE_MODE=http`
   即执行真实 HEAD 请求并记录失败类型。
 - `needs_human` 的判定来自上游抽取服务，本服务只负责确认处理并记录处理人、备注与时间。

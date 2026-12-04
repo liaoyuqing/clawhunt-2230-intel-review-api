@@ -6,13 +6,13 @@
     "unfinished": [
       {
         "kind": "check_item",
-        "check_item_id": "db325fbd-6fcb-4298-a3d3-63ed233b8479",
+        "check_item_id": "26a2ec0c-1c0c-435b-b8ee-bf1eaa50bbe0",
         "field": "institution",
         "reason": "result_pending",
         "message": "check item 机构 is not finished"
       }
     ],
     "count": 1,
-    "item_id": "8de4730f-af56-4328-8e47-48b2ba1a1379"
+    "item_id": "d1f7d4de-3ced-4e09-9cff-e0cb1b2bd2ac"
   }
 }

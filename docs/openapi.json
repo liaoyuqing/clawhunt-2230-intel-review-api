@@ -86,6 +86,38 @@
               ],
               "title": "X-Display-Name"
             }
+          },
+          {
+            "name": "X-Gateway-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Signature"
+            }
+          },
+          {
+            "name": "X-Gateway-Timestamp",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Timestamp"
+            }
           }
         ],
         "responses": {
@@ -193,6 +225,38 @@
               ],
               "title": "X-Display-Name"
             }
+          },
+          {
+            "name": "X-Gateway-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Signature"
+            }
+          },
+          {
+            "name": "X-Gateway-Timestamp",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Timestamp"
+            }
           }
         ],
         "responses": {
@@ -299,6 +363,38 @@
                 }
               ],
               "title": "X-Display-Name"
+            }
+          },
+          {
+            "name": "X-Gateway-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Signature"
+            }
+          },
+          {
+            "name": "X-Gateway-Timestamp",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Timestamp"
             }
           }
         ],
@@ -417,6 +513,38 @@
               ],
               "title": "X-Display-Name"
             }
+          },
+          {
+            "name": "X-Gateway-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Signature"
+            }
+          },
+          {
+            "name": "X-Gateway-Timestamp",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Timestamp"
+            }
           }
         ],
         "requestBody": {
@@ -533,6 +661,38 @@
                 }
               ],
               "title": "X-Display-Name"
+            }
+          },
+          {
+            "name": "X-Gateway-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Signature"
+            }
+          },
+          {
+            "name": "X-Gateway-Timestamp",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Timestamp"
             }
           }
         ],
@@ -651,6 +811,38 @@
               ],
               "title": "X-Display-Name"
             }
+          },
+          {
+            "name": "X-Gateway-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Signature"
+            }
+          },
+          {
+            "name": "X-Gateway-Timestamp",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Timestamp"
+            }
           }
         ],
         "requestBody": {
@@ -768,6 +960,38 @@
               ],
               "title": "X-Display-Name"
             }
+          },
+          {
+            "name": "X-Gateway-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Signature"
+            }
+          },
+          {
+            "name": "X-Gateway-Timestamp",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Timestamp"
+            }
           }
         ],
         "responses": {
@@ -875,6 +1099,38 @@
               ],
               "title": "X-Display-Name"
             }
+          },
+          {
+            "name": "X-Gateway-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Signature"
+            }
+          },
+          {
+            "name": "X-Gateway-Timestamp",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Timestamp"
+            }
           }
         ],
         "responses": {
@@ -981,6 +1237,38 @@
                 }
               ],
               "title": "X-Display-Name"
+            }
+          },
+          {
+            "name": "X-Gateway-Signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Signature"
+            }
+          },
+          {
+            "name": "X-Gateway-Timestamp",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Gateway-Timestamp"
             }
           }
         ],

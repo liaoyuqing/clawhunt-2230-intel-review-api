@@ -1,7 +1,7 @@
 {
   "status_code": 200,
   "item": {
-    "id": "8de4730f-af56-4328-8e47-48b2ba1a1379",
+    "id": "d1f7d4de-3ced-4e09-9cff-e0cb1b2bd2ac",
     "title": "供应链协同对接会开始报名",
     "institution": "长三角智能制造协会",
     "published_on": "2026-12-03",
@@ -15,7 +15,7 @@
   "check_item_count": 7,
   "check_items": [
     {
-      "id": "db325fbd-6fcb-4298-a3d3-63ed233b8479",
+      "id": "26a2ec0c-1c0c-435b-b8ee-bf1eaa50bbe0",
       "field": "institution",
       "field_label": "机构",
       "extracted_value": "长三角智能制造协会",
@@ -29,7 +29,7 @@
       "is_active": true
     },
     {
-      "id": "d002dce4-6b36-4b67-9de2-08e571815c2f",
+      "id": "8c1615c6-2fd9-4bc9-9987-4866c4559dbf",
       "field": "published_on",
       "field_label": "日期",
       "extracted_value": "2026-12-03",
@@ -43,7 +43,7 @@
       "is_active": true
     },
     {
-      "id": "d6eeedc9-cbb8-4ea0-aee0-584bfc63d8dd",
+      "id": "c27833a3-c0a7-4f0d-b7b9-73cfed7cc8a3",
       "field": "audience",
       "field_label": "适用对象",
       "extracted_value": "制造业会员企业",
@@ -57,7 +57,7 @@
       "is_active": true
     },
     {
-      "id": "b16ed2d9-baea-40f5-a80c-a1e44ccbfd42",
+      "id": "2346e549-267c-4d4c-9d71-8ba74b439b7e",
       "field": "deadline",
       "field_label": "截止日期",
       "extracted_value": "2026-12-20",
@@ -71,7 +71,7 @@
       "is_active": true
     },
     {
-      "id": "198751f9-02a0-42ee-8adc-215a0a819274",
+      "id": "d678912f-97f8-43b9-a391-f69826013596",
       "field": "source_url",
       "field_label": "原文链接",
       "extracted_value": "https://www.smartmfg.org.cn/news/2026-12-03-supply-chain.html",
@@ -85,7 +85,7 @@
       "is_active": true
     },
     {
-      "id": "bf9abca3-35bb-4b2d-b5d9-ca1edc7752f4",
+      "id": "b1ba49c3-35fb-4455-a49b-f5e21af3cd89",
       "field": "key_condition_1",
       "field_label": "关键条件 1",
       "extracted_value": "年营收 5000 万元以上",
@@ -99,7 +99,7 @@
       "is_active": true
     },
     {
-      "id": "eb8547e5-c939-46d5-a33c-fe77baa4e19c",
+      "id": "6eec841f-d61b-470f-baa1-243c8148da04",
       "field": "key_condition_2",
       "field_label": "关键条件 2",
       "extracted_value": "需提供营业执照副本",
@@ -116,7 +116,7 @@
   "tags": [],
   "matches": [
     {
-      "id": "3fefbb75-a699-4b99-b622-bab9d4b6175d",
+      "id": "cff904eb-0ea8-4d12-83e6-09946e0c6189",
       "member_id": "m-1001",
       "member_name": "测试会员甲",
       "score": 88,
