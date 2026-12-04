@@ -40,7 +40,7 @@ python -m pip install -r requirements-dev.txt
 ```bash
 # 连接串与登录口令由部署环境注入，仓库内不保存任何凭据
 alembic upgrade head
-uvicorn app.main:app --host 0.0.0.0 --port 8080
+python -m uvicorn app.main:app --port 8080
 ```
 
 健康检查：`GET /healthz` 返回数据库方言与服务端版本号；OpenAPI 由框架输出到 `/openapi.json`，
