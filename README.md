@@ -1,7 +1,7 @@
 # 情报核对接口（S5-INTEL-025）
 
 会员空间平台的情报核对服务：运营在条目详情里逐项核对 AI 抽取结果、改写摘要、维护标签、剔除误匹配，
-全部核对完成后提交。本仓库包含 FastAPI 服务、数据库领取锁、Alembic 迁移、44 个接口测试与验收证据。
+全部核对完成后提交。本仓库包含 FastAPI 服务、数据库领取锁、Alembic 迁移、47 个接口测试、离线自检脚本与验收证据。
 
 - 仓库地址：https://github.com/liaoyuqing/clawhunt-2230-intel-review-api
 - 技术栈：Python 3.11 / FastAPI 0.115 / SQLAlchemy 2.0 / Alembic 1.14 / PostgreSQL 16
@@ -164,8 +164,17 @@ python -m pytest
 python -m pytest -v
 ```
 
-最近一次 PostgreSQL 16.16 实测：`44 passed`（含并发抢占、跨租户 404、422 字段校验、409 闸门、
-网关签名 4 例：合法签名 200、签名错 401、缺签名 401、时间戳过期 401）。
+最近一次 PostgreSQL 16.16 实测：`47 passed`（含并发抢占、跨租户 404、422 字段校验、409 闸门、
+网关签名 4 例、422 先于 409 的锁顺序 2 例、摘要缺失不覆盖 1 例）。
+
+无 PostgreSQL 的离线自检（SQLite 内存库 + ASGI 客户端，规则级）：
+
+```bash
+python scripts/offline_selfcheck.py
+```
+
+9 个 CASE 逐项打印 CASE/EXPECT/ACTUAL/RESULT，末行 `OFFLINE_SELFCHECK_OK`，原始输出在
+`docs/checks/offline-selfcheck.log`；权威证据仍是 PostgreSQL 16.16 的 `docs/checks/*.json`。
 原始输出在 `docs/checks/pytest.log`，逐条响应体在 `docs/checks/*.json`，
 锁时间线在 `docs/checks/lock-timeline.md`，权限矩阵在 `docs/checks/access-matrix.md`。
 
@@ -183,8 +192,8 @@ app/
   routers/       /api/intel 路由
   services/      锁、摘要重生成、提交闸门、链接复检
 alembic/         迁移
-tests/           44 个接口测试与夹具
-scripts/         验收证据采集
+tests/           47 个接口测试与夹具
+scripts/         验收证据采集、离线自检
 docs/            OpenAPI、证据文件
 ```
 

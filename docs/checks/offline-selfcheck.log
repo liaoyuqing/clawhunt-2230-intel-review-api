@@ -1,0 +1,47 @@
+CASE    AC1-pending-check-item-blocks-submit
+EXPECT  409 unfinished_items, count=1, field=institution, reason=result_pending
+ACTUAL  status=409 code=unfinished_items count=1 field=institution reason=result_pending
+RESULT  PASS
+
+CASE    AC1-all-ok-submits-and-releases-lock
+EXPECT  200 status=submitted lock_released=true
+ACTUAL  status=200 code=None item_status=submitted lock_released=True
+RESULT  PASS
+
+CASE    AC2-fixed-without-corrected-value-422
+EXPECT  422 validation_error errors[0].field=corrected_value
+ACTUAL  status=422 code=validation_error field=corrected_value
+RESULT  PASS
+
+CASE    AC2-remove-match-without-reason-422
+EXPECT  422 validation_error errors[0].field=reason
+ACTUAL  status=422 code=validation_error field=reason
+RESULT  PASS
+
+CASE    AC3-second-employee-gets-409-lock-held
+EXPECT  200 for emp-a then 409 lock_held with holder emp-a
+ACTUAL  first=200 second=409 code=lock_held holder=emp-a
+RESULT  PASS
+
+CASE    AC3-expired-lease-can-be-taken-over
+EXPECT  200 renewed=false holder=emp-b
+ACTUAL  status=200 renewed=False holder=emp-b
+RESULT  PASS
+
+CASE    AC4-cross-org-read-write-claim-404
+EXPECT  404 not_found on GET/PATCH/claim, response carries no title/summary
+ACTUAL  read=404 write=404 claim=404 code=not_found leaked_fields=False
+RESULT  PASS
+
+CASE    summary-missing-returns-422-and-keeps-value
+EXPECT  422 errors[0].field=summary, stored summary and summary_version unchanged
+ACTUAL  status=422 field=summary summary_unchanged=True version=1->1
+RESULT  PASS
+
+CASE    gateway-signature-accepted-offline
+EXPECT  200 with a valid HMAC signature over the mock identity headers
+ACTUAL  status=200 role=member_manager
+RESULT  PASS
+
+CASES   9 run, 9 passed, 0 failed
+OFFLINE_SELFCHECK_OK
