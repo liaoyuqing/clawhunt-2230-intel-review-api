@@ -1,0 +1,12 @@
+{
+  "status_code": 409,
+  "body": {
+    "code": "lock_held",
+    "message": "another employee is reviewing this item",
+    "holder": {
+      "agent_id": "emp-a",
+      "name": "emp-a"
+    },
+    "expires_at": "2026-12-04T10:30:00Z"
+  }
+}

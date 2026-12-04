@@ -1,0 +1,18 @@
+{
+  "status_code": 409,
+  "body": {
+    "code": "unfinished_items",
+    "message": "cannot submit: unfinished review items",
+    "unfinished": [
+      {
+        "kind": "check_item",
+        "check_item_id": "db325fbd-6fcb-4298-a3d3-63ed233b8479",
+        "field": "institution",
+        "reason": "result_pending",
+        "message": "check item 机构 is not finished"
+      }
+    ],
+    "count": 1,
+    "item_id": "8de4730f-af56-4328-8e47-48b2ba1a1379"
+  }
+}

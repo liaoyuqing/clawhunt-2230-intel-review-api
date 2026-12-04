@@ -1,0 +1,7 @@
+{
+  "status_code": 404,
+  "body": {
+    "code": "not_found",
+    "message": "intel item not found"
+  }
+}

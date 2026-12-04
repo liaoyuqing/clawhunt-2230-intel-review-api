@@ -1,0 +1,111 @@
+{
+  "status_code": 200,
+  "body": {
+    "item_id": "8de4730f-af56-4328-8e47-48b2ba1a1379",
+    "status": "submitted",
+    "submitted_at": "2026-12-04T15:18:14Z",
+    "summary_version": 1,
+    "submitted_by": "emp-b",
+    "lock_released": true
+  },
+  "check_items": [
+    {
+      "id": "db325fbd-6fcb-4298-a3d3-63ed233b8479",
+      "field": "institution",
+      "field_label": "机构",
+      "extracted_value": "长三角智能制造协会",
+      "source_sentence": "2026 年 12 月 3 日，长三角智能制造协会发布《2026 年度供应链协同对接会通知》。",
+      "result": "fixed",
+      "corrected_value": "长三角智能装备协会",
+      "note": null,
+      "reviewed_by": "emp-b",
+      "reviewed_at": "2026-12-04T15:18:13Z",
+      "summary_version": 1,
+      "is_active": true
+    },
+    {
+      "id": "d002dce4-6b36-4b67-9de2-08e571815c2f",
+      "field": "published_on",
+      "field_label": "日期",
+      "extracted_value": "2026-12-03",
+      "source_sentence": "原文链接：https://www.smartmfg.org.cn/news/2026-12-03-supply-chain.html。",
+      "result": "ok",
+      "corrected_value": null,
+      "note": null,
+      "reviewed_by": "emp-a",
+      "reviewed_at": "2026-12-04T15:18:01Z",
+      "summary_version": 1,
+      "is_active": true
+    },
+    {
+      "id": "d6eeedc9-cbb8-4ea0-aee0-584bfc63d8dd",
+      "field": "audience",
+      "field_label": "适用对象",
+      "extracted_value": "制造业会员企业",
+      "source_sentence": "本次对接会面向年营收 5000 万元以上的制造业会员企业，报名截止 2026 年 12 月 20 日。",
+      "result": "ok",
+      "corrected_value": null,
+      "note": null,
+      "reviewed_by": "emp-a",
+      "reviewed_at": "2026-12-04T15:18:03Z",
+      "summary_version": 1,
+      "is_active": true
+    },
+    {
+      "id": "b16ed2d9-baea-40f5-a80c-a1e44ccbfd42",
+      "field": "deadline",
+      "field_label": "截止日期",
+      "extracted_value": "2026-12-20",
+      "source_sentence": "本次对接会面向年营收 5000 万元以上的制造业会员企业，报名截止 2026 年 12 月 20 日。",
+      "result": "ok",
+      "corrected_value": null,
+      "note": null,
+      "reviewed_by": "emp-a",
+      "reviewed_at": "2026-12-04T15:18:04Z",
+      "summary_version": 1,
+      "is_active": true
+    },
+    {
+      "id": "198751f9-02a0-42ee-8adc-215a0a819274",
+      "field": "source_url",
+      "field_label": "原文链接",
+      "extracted_value": "https://www.smartmfg.org.cn/news/2026-12-03-supply-chain.html",
+      "source_sentence": "原文链接：https://www.smartmfg.org.cn/news/2026-12-03-supply-chain.html。",
+      "result": "ok",
+      "corrected_value": null,
+      "note": null,
+      "reviewed_by": "emp-a",
+      "reviewed_at": "2026-12-04T15:18:05Z",
+      "summary_version": 1,
+      "is_active": true
+    },
+    {
+      "id": "bf9abca3-35bb-4b2d-b5d9-ca1edc7752f4",
+      "field": "key_condition_1",
+      "field_label": "关键条件 1",
+      "extracted_value": "年营收 5000 万元以上",
+      "source_sentence": "本次对接会面向年营收 5000 万元以上的制造业会员企业，报名截止 2026 年 12 月 20 日。",
+      "result": "ok",
+      "corrected_value": null,
+      "note": null,
+      "reviewed_by": "emp-a",
+      "reviewed_at": "2026-12-04T15:18:06Z",
+      "summary_version": 1,
+      "is_active": true
+    },
+    {
+      "id": "eb8547e5-c939-46d5-a33c-fe77baa4e19c",
+      "field": "key_condition_2",
+      "field_label": "关键条件 2",
+      "extracted_value": "需提供营业执照副本",
+      "source_sentence": "参会企业需提供营业执照副本与近一年纳税证明。",
+      "result": "ok",
+      "corrected_value": null,
+      "note": null,
+      "reviewed_by": "emp-a",
+      "reviewed_at": "2026-12-04T15:18:07Z",
+      "summary_version": 1,
+      "is_active": true
+    }
+  ]
+}

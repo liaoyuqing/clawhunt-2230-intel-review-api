@@ -1,0 +1,13 @@
+{
+  "status_code": 422,
+  "body": {
+    "code": "validation_error",
+    "message": "corrected_value is required when result is fixed",
+    "errors": [
+      {
+        "field": "corrected_value",
+        "message": "a non-empty corrected value is required"
+      }
+    ]
+  }
+}
